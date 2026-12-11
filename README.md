@@ -28,12 +28,6 @@ I'm a postdoctoral researcher at the University of Wyoming. I received my Ph.D. 
 3. **F. Zhao** (2026). ESG Ratings as a Sector Classifier with a Within-sector Volatility Signal. *SSRN*. https://doi.org/10.2139/ssrn.6845681
 4. **F. Zhao** (2026). Slow and unowned commitments damp political polarization in a model electorate. *SSRN*. https://doi.org/10.2139/ssrn.7443023
 
-## Ongoing Research
-
-1. Anthropogenic Emissions Drive Elevated Springtime Surface Ozone Levels in China
-
-2. Machine Learning Acceleration of Atmospheric Chemistry Mechanism Calculations
-
 ## Software
 
 ### Atmospheric and climate models
