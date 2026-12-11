@@ -4,461 +4,138 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fanghe Zhao - Atmospheric and Climate Science Researcher</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --primary-color: #2563eb;
-            --secondary-color: #7c3aed;
-            --accent-color: #06b6d4;
-            --dark-bg: #0f172a;
-            --card-bg: #1e293b;
-            --text-primary: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --bg: #ffffff;
+            --text: #1f2328;
+            --muted: #59636e;
+            --border: #e4e7eb;
+            --accent: #1a5fb4;
+            --surface: #f6f8fa;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #14171a;
+                --text: #e6e8ea;
+                --muted: #9aa4ae;
+                --border: #2c3238;
+                --accent: #7ab3f0;
+                --surface: #1c2024;
+            }
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--dark-bg);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            font-size: 16px;
         }
 
-        /* Animated background gradient */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
-            animation: gradientShift 15s ease infinite;
-            z-index: -1;
-        }
+        .container { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
 
-        @keyframes gradientShift {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
+        header { padding: 4rem 0 2rem; border-bottom: 1px solid var(--border); }
+        h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; }
+        .subtitle { color: var(--muted); font-size: 1.05rem; margin-top: 0.35rem; }
 
-        /* Header/Hero Section */
-        header {
-            padding: 6rem 0 4rem;
-            position: relative;
-        }
-
-        .hero-content {
-            text-align: center;
-            position: relative;
-        }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.5rem;
-            font-weight: 700;
-            background: var(--gradient-hero);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .subtitle {
-            font-size: 1.5rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        /* Summary Section */
-        .summary-section {
-            background: rgba(30, 41, 59, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 3rem;
-            margin: 3rem 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .summary-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            background: var(--gradient-3);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .summary-section p {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        /* Section Titles */
+        .summary-section { padding: 2rem 0 0; }
+        .summary-section h2,
         .section-title {
-            font-size: 2.5rem;
+            font-size: 1.35rem;
             font-weight: 700;
-            margin: 4rem 0 2rem;
-            text-align: center;
-            position: relative;
+            margin: 3rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border);
         }
+        .summary-section h2 { margin-top: 0; }
+        .summary-section p { color: var(--text); }
 
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 100px;
-            height: 4px;
-            background: var(--gradient-1);
-            margin: 1rem auto;
-            border-radius: 2px;
-        }
-
-        /* Project Cards */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .project-card {
-            background: rgba(30, 41, 59, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--gradient-1);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .project-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
-            border-color: rgba(102, 126, 234, 0.5);
-        }
-
-        .project-number {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background: var(--gradient-1);
-            border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            font-size: 1.125rem;
-        }
-
-        .project-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-            line-height: 1.4;
-        }
-
-        /* Course Projects */
-        .course-project {
-            background: rgba(30, 41, 59, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .course-project::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 6px;
-            height: 100%;
-            background: var(--gradient-2);
-        }
-
-        .course-project:hover {
-            transform: translateX(8px);
-            box-shadow: 0 20px 40px rgba(240, 147, 251, 0.3);
-        }
-
-        .course-project h3 {
-            font-size: 1.75rem;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
-        .course-project p {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-link {
-            display: inline-block;
-            padding: 0.75rem 2rem;
-            background: var(--gradient-1);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
+        .group-title {
+            font-size: 0.8rem;
             font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin: 1.75rem 0 0.75rem;
         }
 
-        .project-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
-        }
+        .section-note { color: var(--muted); font-size: 0.925rem; margin-bottom: 0.5rem; }
 
         /* Publications */
-        .group-title {
-            font-size: 1.5rem;
-            margin: 2.5rem 0 1rem;
-            color: var(--accent-color);
-        }
+        .pub-list { padding-left: 1.4rem; }
+        .pub-list li { margin-bottom: 0.9rem; padding-left: 0.25rem; }
+        .pub-list li::marker { color: var(--muted); }
+        .pub-title { display: block; font-weight: 600; }
+        .pub-meta { display: block; color: var(--muted); font-size: 0.925rem; }
+        .pub-meta strong { color: var(--text); font-weight: 600; }
+        .pub-meta a { word-break: break-word; }
 
-        .pub-list {
-            list-style: none;
-            counter-reset: pub;
-        }
-
-        .pub-list li {
-            counter-increment: pub;
-            position: relative;
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1.25rem 1.5rem 1.25rem 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .pub-list li::before {
-            content: counter(pub);
-            position: absolute;
-            left: 1.25rem;
-            top: 1.25rem;
-            width: 32px;
-            height: 32px;
-            line-height: 32px;
-            text-align: center;
-            border-radius: 50%;
-            background: var(--gradient-1);
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .pub-title {
-            display: block;
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 0.35rem;
-        }
-
-        .pub-meta {
-            display: block;
-            color: var(--text-secondary);
-            font-size: 0.975rem;
-        }
-
-        .pub-meta strong {
-            color: var(--text-primary);
-        }
-
-        .pub-meta a,
-        .software-card a {
-            color: var(--accent-color);
-            text-decoration: none;
-            word-break: break-word;
-        }
-
-        .pub-meta a:hover,
-        .software-card a:hover {
-            text-decoration: underline;
-        }
+        /* Ongoing research */
+        .projects-grid { list-style: none; }
+        .project-card { display: flex; gap: 0.6rem; margin-bottom: 0.5rem; }
+        .project-number { color: var(--muted); }
+        .project-number::after { content: '.'; }
+        .project-card h3 { font-size: 1rem; font-weight: 500; }
 
         /* Software */
         .software-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.75rem;
         }
-
         .software-card {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1.25rem 1.5rem;
-            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.9rem 1rem;
         }
-
-        .software-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(102, 126, 234, 0.5);
-        }
-
-        .software-card h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            word-break: break-word;
-        }
-
-        .software-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
+        .software-card h4 { font-size: 0.975rem; font-weight: 600; margin-bottom: 0.25rem; word-break: break-word; }
+        .software-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
         .badge {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            padding: 0.15rem 0.5rem;
-            border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: var(--text-secondary);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
             vertical-align: middle;
         }
 
-        .section-note {
-            text-align: center;
-            color: var(--text-secondary);
-            margin-top: -1rem;
-        }
+        /* Course projects */
+        .course-project { margin-bottom: 1.5rem; }
+        .course-project h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .course-project p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.35rem; }
+        .project-link { font-size: 0.925rem; font-weight: 500; }
 
-        /* Footer */
         footer {
-            text-align: center;
-            padding: 4rem 0 2rem;
-            color: var(--text-secondary);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            margin-top: 4rem;
-        }
-
-        /* Animations */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 3rem;
-            }
-
-            .subtitle {
-                font-size: 1.25rem;
-            }
-
-            .summary-section {
-                padding: 2rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
+            margin-top: 3.5rem;
+            padding: 1.5rem 0 2.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.875rem;
         }
 
         @media (max-width: 480px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .container {
-                padding: 0 1rem;
-            }
-
-            header {
-                padding: 4rem 0 2rem;
-            }
+            h1 { font-size: 1.85rem; }
+            header { padding: 2.5rem 0 1.5rem; }
         }
-
-        /* Scroll animations */
-        .fade-in {
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards;
-        }
-
-        .delay-1 { animation-delay: 0.2s; }
-        .delay-2 { animation-delay: 0.4s; }
-        .delay-3 { animation-delay: 0.6s; }
-        .delay-4 { animation-delay: 0.8s; }
-        .delay-5 { animation-delay: 1s; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <div class="hero-content">
-                <h1 class="floating">Fanghe Zhao</h1>
-                <p class="subtitle">Postdoctoral Researcher • University of Wyoming</p>
+                <h1>Fanghe Zhao</h1>
+                <p class="subtitle">Postdoctoral Researcher, University of Wyoming</p>
             </div>
         </header>
 
@@ -474,10 +151,10 @@
             </p>
         </section>
 
-        <h2 class="section-title fade-in">Publications</h2>
+        <h2 class="section-title">Publications</h2>
 
-        <h3 class="group-title fade-in">Journal articles</h3>
-        <ol class="pub-list fade-in">
+        <h3 class="group-title">Journal articles</h3>
+        <ol class="pub-list">
             <li><span class="pub-title">Localized pollutant emission increases in China due to COVID-19 lockdowns</span><span class="pub-meta"><strong>F. Zhao</strong>, Y. Wang, S. Xi (2026). <em>Environmental Science: Atmospheres, 6(2), 213-223</em>. <a href="https://doi.org/10.1039/d5ea00095e" target="_blank" rel="noopener">doi:10.1039/d5ea00095e</a></span></li>
             <li><span class="pub-title">Meteorological Control on Ozone Response to NOx Emission Reduction Events: Evidence From the Spring Festival Periods</span><span class="pub-meta"><strong>F. Zhao</strong>, Y. Wang, S. Xi (2025). <em>Geophysical Research Letters, 52(23), e2025GL118737</em>. <a href="https://doi.org/10.1029/2025gl118737" target="_blank" rel="noopener">doi:10.1029/2025gl118737</a></span></li>
             <li><span class="pub-title">The Speciated Isoprene Emission Model with the MEGAN Algorithm for China (SieMAC)</span><span class="pub-meta">S. Xi, Y. Wang, X. Yuan, Z. Feng, <strong>F. Zhao</strong>, Y. Zhang, X. Wang (2025). <em>Geoscientific Model Development, 18(22), 8627-8649</em>. <a href="https://doi.org/10.5194/gmd-18-8627-2025" target="_blank" rel="noopener">doi:10.5194/gmd-18-8627-2025</a></span></li>
@@ -485,38 +162,38 @@
             <li><span class="pub-title">Decreasing Production and Potential Urban Explosion of Nighttime Nitrate Radicals amid Emission Reduction Efforts</span><span class="pub-meta">Y. Wang, S. Xi, <strong>F. Zhao</strong>, L. G. Huey, T. Zhu (2023). <em>Environmental Science &amp; Technology, 57(50), 21306-21312</em>. <a href="https://doi.org/10.1021/acs.est.3c09259" target="_blank" rel="noopener">doi:10.1021/acs.est.3c09259</a></span></li>
         </ol>
 
-        <h3 class="group-title fade-in">Preprints</h3>
-        <ol class="pub-list fade-in">
+        <h3 class="group-title">Preprints</h3>
+        <ol class="pub-list">
             <li><span class="pub-title">SWEDE v2: Emulating western US Dynamically Downscaled Snow Water Equivalent from Native CESM2 Large Ensemble</span><span class="pub-meta"><strong>F. Zhao</strong>, S. Rahimi, M. Bukovsky, C. Thackeray, K. Singh, J. Norris, A. Marshall, A. Hall, W. Liu, L. Huang (2026). <em>EGUsphere [preprint]</em>. <a href="https://doi.org/10.5194/egusphere-2026-7362" target="_blank" rel="noopener">doi:10.5194/egusphere-2026-7362</a></span></li>
             <li><span class="pub-title">SWEDE v1.0: emulating dynamically downscaled snow water equivalent across the western United States depends on training data composition</span><span class="pub-meta"><strong>F. Zhao</strong>, S. Rahimi, M. Bukovsky, K. Singh, C. Thackeray, J. Norris, A. Hall, W. Liu (2026). <em>EGUsphere [preprint]</em>. <a href="https://doi.org/10.5194/egusphere-2026-5377" target="_blank" rel="noopener">doi:10.5194/egusphere-2026-5377</a></span></li>
             <li><span class="pub-title">Weakened downslope winds and slower simulated nighttime spread of the Camp Fire under warming</span><span class="pub-meta">W. Liu, S. Rahimi, M. Frediani, B. Hatchett, C. Thackeray, E. Taciroglu, <strong>F. Zhao</strong>, A. Hall, K. Singh, T. Juliano (2026). <em>Research Square [preprint]</em>. <a href="https://doi.org/10.21203/rs.3.rs-11020281/v1" target="_blank" rel="noopener">doi:10.21203/rs.3.rs-11020281/v1</a></span></li>
             <li><span class="pub-title">A Changing North Atlantic Background Amplifies Western European Heatwaves</span><span class="pub-meta">H. Wang, <strong>F. Zhao</strong>, Y. Wang, H.-J. Wang, G. Wu, S. Xi, W. Liu (2026). <em>EarthArXiv [preprint]</em>. <a href="https://doi.org/10.31223/x55z2c" target="_blank" rel="noopener">doi:10.31223/x55z2c</a></span></li>
         </ol>
 
-        <h3 class="group-title fade-in">Working papers in economics and finance</h3>
-        <ol class="pub-list fade-in">
+        <h3 class="group-title">Working papers in economics and finance</h3>
+        <ol class="pub-list">
             <li><span class="pub-title">Borrow Short, Lend Long: Maturity Mismatch, the Credit Boom, and the Early Warning of Financial Crises</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.6978898" target="_blank" rel="noopener">doi:10.2139/ssrn.6978898</a></span></li>
             <li><span class="pub-title">A Cap-and-Damp Framework for Credit-Cycle Stability Through Tradeable Maturity Mismatch Permits</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.6704979" target="_blank" rel="noopener">doi:10.2139/ssrn.6704979</a></span></li>
             <li><span class="pub-title">ESG Ratings as a Sector Classifier with a Within-sector Volatility Signal</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.6845681" target="_blank" rel="noopener">doi:10.2139/ssrn.6845681</a></span></li>
             <li><span class="pub-title">Slow and unowned commitments damp political polarization in a model electorate</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.7443023" target="_blank" rel="noopener">doi:10.2139/ssrn.7443023</a></span></li>
         </ol>
 
-        <h2 class="section-title fade-in">Ongoing Research</h2>
+        <h2 class="section-title">Ongoing Research</h2>
         <div class="projects-grid">
-            <div class="project-card fade-in delay-1">
+            <div class="project-card">
                 <span class="project-number">1</span>
                 <h3>Anthropogenic Emissions Drive Elevated Springtime Surface Ozone Levels in China</h3>
             </div>
-            <div class="project-card fade-in delay-2">
+            <div class="project-card">
                 <span class="project-number">2</span>
                 <h3>Machine Learning Acceleration of Atmospheric Chemistry Mechanism Calculations</h3>
             </div>
         </div>
 
-        <h2 class="section-title fade-in">Software</h2>
-        <p class="section-note fade-in">Open-source projects link to GitHub. Projects marked private are research previews that are not yet released.</p>
-        <h3 class="group-title fade-in">Atmospheric and climate models</h3>
-        <div class="software-grid fade-in">
+        <h2 class="section-title">Software</h2>
+        <p class="section-note">Open-source projects link to GitHub. Projects marked private are research previews that are not yet released.</p>
+        <h3 class="group-title">Atmospheric and climate models</h3>
+        <div class="software-grid">
             <div class="software-card"><h4><a href="https://github.com/fzhao70/WRF-GPU" target="_blank" rel="noopener">WRF-GPU</a></h4><p>OpenACC GPU fork of the WRF-ARW modeling system (WRF v4.8.1).</p></div>
             <div class="software-card"><h4>JaxREAM <span class="badge">private</span></h4><p>Modular JAX port of the REAM regional chemical transport model that runs on GPU or CPU, coupling the standalone chemistry, transport, deposition, photolysis, and emission libraries below.</p></div>
             <div class="software-card"><h4>SMVGEAR <span class="badge">private</span></h4><p>Differentiable, GPU-capable JAX chemistry solver for large, stiff atmospheric mechanisms, with a port of the SMVGEAR II Gear solver and Rosenbrock methods.</p></div>
@@ -530,8 +207,8 @@
             <div class="software-card"><h4><a href="https://github.com/fzhao70/ATTM" target="_blank" rel="noopener">ATTM</a></h4><p>2D atmospheric tracer transport model with advection, diffusion, and deposition.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/Rookie-2_D-model" target="_blank" rel="noopener">Rookie-2_D-model</a></h4><p>Shallow water equation model for teaching undergraduate atmospheric modeling.</p></div>
         </div>
-        <h3 class="group-title fade-in">Machine learning for Earth science</h3>
-        <div class="software-grid fade-in">
+        <h3 class="group-title">Machine learning for Earth science</h3>
+        <div class="software-grid">
             <div class="software-card"><h4><a href="https://github.com/fzhao70/SWEDE_model" target="_blank" rel="noopener">SWEDE_model</a></h4><p>Dual-encoder Swin U-Net that downscales coarse daily atmospheric forcing to 9 km snow water equivalent over western North America.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/Fortran-Torch" target="_blank" rel="noopener">Fortran-Torch</a></h4><p>Framework for calling PyTorch neural networks directly from Fortran scientific codes without a Python runtime.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/AdaptChem" target="_blank" rel="noopener">AdaptChem</a></h4><p>Toolkit for adapting pre-trained neural networks to new atmospheric chemistry mechanisms and observations.</p></div>
@@ -539,8 +216,8 @@
             <div class="software-card"><h4>AutoGrowNetwork <span class="badge">private</span></h4><p>Automated search for the growth law of neural networks that start from a linear map and add neurons until they fit.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/Dynamically-Expandable-Network" target="_blank" rel="noopener">Dynamically-Expandable-Network</a></h4><p>PyTorch implementation of neural networks that grow in width and depth during training.</p></div>
         </div>
-        <h3 class="group-title fade-in">Statistics and scientific Python tools</h3>
-        <div class="software-grid fade-in">
+        <h3 class="group-title">Statistics and scientific Python tools</h3>
+        <div class="software-grid">
             <div class="software-card"><h4><a href="https://github.com/fzhao70/gamlss-python" target="_blank" rel="noopener">gamlss-python</a></h4><p>Pure Python port of the R packages gamlss and gamlss.dist, verified numerically against R.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/rrng" target="_blank" rel="noopener">rrng</a></h4><p>Reproduces R's native random number generator bit-for-bit in pure Python.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/OT-SB" target="_blank" rel="noopener">OT-SB</a></h4><p>Library for optimal transport and Schrödinger bridge problems.</p></div>
@@ -553,33 +230,33 @@
             <div class="software-card"><h4><a href="https://github.com/fzhao70/awesome-atmosphere-climate-data" target="_blank" rel="noopener">awesome-atmosphere-climate-data</a></h4><p>Curated list of atmospheric and climate datasets with sources, citations, and access methods.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/airborne-rpi-measurement" target="_blank" rel="noopener">airborne-rpi-measurement</a></h4><p>Raspberry Pi 4 airborne measurement system that logs GPS, environmental, and system data.</p></div>
         </div>
-        <h3 class="group-title fade-in">Economics and finance</h3>
-        <div class="software-grid fade-in">
+        <h3 class="group-title">Economics and finance</h3>
+        <div class="software-grid">
             <div class="software-card"><h4><a href="https://github.com/fzhao70/CLAMP_Framework" target="_blank" rel="noopener">CLAMP_Framework</a></h4><p>Reduced-form dynamical model and figure scripts for the cap-and-damp maturity mismatch permit framework.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/libwd" target="_blank" rel="noopener">libwd</a></h4><p>Python library for calculating and pricing weather derivatives.</p></div>
             <div class="software-card"><h4><a href="https://github.com/fzhao70/OrderBook" target="_blank" rel="noopener">OrderBook</a></h4><p>Thread-safe order book for trading stocks and derivatives in Python and NumPy.</p></div>
         </div>
 
-        <h2 class="section-title fade-in">Course Projects</h2>
+        <h2 class="section-title">Course Projects</h2>
 
-        <div class="course-project fade-in delay-1">
+        <div class="course-project">
             <h3>Machine Learning on PM2.5 Pattern Variation</h3>
             <p>
                 Applied unsupervised (K-means) and supervised (XGBoost, Random Forest) machine learning methods to
                 identify regional and seasonal PM2.5 pollution patterns across 317 Chinese cities, revealing dominant
                 meteorological and chemical factors influencing air quality from 2015–2023.
             </p>
-            <a href="https://fzhao70.github.io/CS7641/" class="project-link" target="_blank">View Project →</a>
+            <a href="https://fzhao70.github.io/CS7641/" class="project-link" target="_blank">View Project</a>
         </div>
 
-        <div class="course-project fade-in delay-2">
+        <div class="course-project">
             <h3>Building Structure's Response to Earthquakes</h3>
             <p>
                 Developed and validated deep learning models (LSTM, TCN, Transformer, RNN) to rapidly predict building
                 displacement during earthquakes, significantly outperforming traditional finite-element methods and enabling
                 real-time structural response assessment.
             </p>
-            <a href="https://drive.google.com/drive/folders/18r6nHD6npJeKftElL2SvyknGMS-iuLBs?usp=sharing" class="project-link" target="_blank">View Project →</a>
+            <a href="https://drive.google.com/drive/folders/18r6nHD6npJeKftElL2SvyknGMS-iuLBs?usp=sharing" class="project-link" target="_blank">View Project</a>
         </div>
 
         <footer>
@@ -587,36 +264,5 @@
         </footer>
     </div>
 
-    <script>
-        // Add intersection observer for scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Smooth scrolling for internal links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
 </body>
 </html>
