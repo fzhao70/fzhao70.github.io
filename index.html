@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fanghe Zhao - Atmospheric Chemistry & Meteorology Researcher</title>
+    <title>Fanghe Zhao - Atmospheric and Climate Science Researcher</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -268,6 +268,122 @@
             box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
         }
 
+        /* Publications */
+        .group-title {
+            font-size: 1.5rem;
+            margin: 2.5rem 0 1rem;
+            color: var(--accent-color);
+        }
+
+        .pub-list {
+            list-style: none;
+            counter-reset: pub;
+        }
+
+        .pub-list li {
+            counter-increment: pub;
+            position: relative;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem 1.25rem 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .pub-list li::before {
+            content: counter(pub);
+            position: absolute;
+            left: 1.25rem;
+            top: 1.25rem;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .pub-title {
+            display: block;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .pub-meta {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.975rem;
+        }
+
+        .pub-meta strong {
+            color: var(--text-primary);
+        }
+
+        .pub-meta a,
+        .software-card a {
+            color: var(--accent-color);
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .pub-meta a:hover,
+        .software-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Software */
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .software-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .software-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .software-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+
+        .software-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+
+        .section-note {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: -1rem;
+        }
+
         /* Footer */
         footer {
             text-align: center;
@@ -342,23 +458,50 @@
         <header>
             <div class="hero-content">
                 <h1 class="floating">Fanghe Zhao</h1>
-                <p class="subtitle">Ph.D. Candidate • Atmospheric Chemistry & Meteorology • Georgia Tech</p>
+                <p class="subtitle">Postdoctoral Researcher • University of Wyoming</p>
             </div>
         </header>
 
         <section class="summary-section">
             <h2>About Me</h2>
             <p>
-                I'm a Ph.D. candidate in Atmospheric Chemistry & Meteorology at Georgia Tech with an M.S. in Computational Science & Engineering.
-                I design and implement high-performance numerical models in Python and C++ to simulate complex environmental processes.
-                I architect scalable HPC and cloud-based workflows in Linux environments, leveraging parallel computing frameworks for large
-                observational and model datasets. I build machine-learning–driven data pipelines with tools like PySpark and Dask, applying
-                statistical and causal-inference methods to extract actionable insights. I also develop interactive analytics solutions and
-                dashboards that empower stakeholders to monitor key metrics and make data-driven decisions in industrial settings.
+                I'm a postdoctoral researcher at the University of Wyoming. I received my Ph.D. in Atmospheric Chemistry &amp; Meteorology
+                from Georgia Tech, where I also earned an M.S. in Computational Science &amp; Engineering. My research combines numerical
+                modeling, observations, and machine learning to study air quality and regional climate, from ozone and aerosol chemistry
+                over China to machine-learning emulation of dynamically downscaled snowpack over the western United States. I build
+                high-performance scientific software in Python, JAX, C++, and Fortran, including GPU ports of weather and chemical
+                transport models, and I maintain open-source tools for statistics, regridding, and scientific data analysis.
             </p>
         </section>
 
-        <h2 class="section-title fade-in">Research Projects</h2>
+        <h2 class="section-title fade-in">Publications</h2>
+
+        <h3 class="group-title fade-in">Journal articles</h3>
+        <ol class="pub-list fade-in">
+            <li><span class="pub-title">Localized pollutant emission increases in China due to COVID-19 lockdowns</span><span class="pub-meta"><strong>F. Zhao</strong>, Y. Wang, S. Xi (2026). <em>Environmental Science: Atmospheres, 6(2), 213-223</em>. <a href="https://doi.org/10.1039/d5ea00095e" target="_blank" rel="noopener">doi:10.1039/d5ea00095e</a></span></li>
+            <li><span class="pub-title">Meteorological Control on Ozone Response to NOx Emission Reduction Events: Evidence From the Spring Festival Periods</span><span class="pub-meta"><strong>F. Zhao</strong>, Y. Wang, S. Xi (2025). <em>Geophysical Research Letters, 52(23), e2025GL118737</em>. <a href="https://doi.org/10.1029/2025gl118737" target="_blank" rel="noopener">doi:10.1029/2025gl118737</a></span></li>
+            <li><span class="pub-title">The Speciated Isoprene Emission Model with the MEGAN Algorithm for China (SieMAC)</span><span class="pub-meta">S. Xi, Y. Wang, X. Yuan, Z. Feng, <strong>F. Zhao</strong>, Y. Zhang, X. Wang (2025). <em>Geoscientific Model Development, 18(22), 8627-8649</em>. <a href="https://doi.org/10.5194/gmd-18-8627-2025" target="_blank" rel="noopener">doi:10.5194/gmd-18-8627-2025</a></span></li>
+            <li><span class="pub-title">Chemically Induced Decline in Wintertime SO₂ Emission Control Efficacy</span><span class="pub-meta"><strong>F. Zhao</strong>, Y. Wang, S. Xi (2025). <em>Environmental Science &amp; Technology Letters, 12(9), 1190-1196</em>. <a href="https://doi.org/10.1021/acs.estlett.5c00731" target="_blank" rel="noopener">doi:10.1021/acs.estlett.5c00731</a></span></li>
+            <li><span class="pub-title">Decreasing Production and Potential Urban Explosion of Nighttime Nitrate Radicals amid Emission Reduction Efforts</span><span class="pub-meta">Y. Wang, S. Xi, <strong>F. Zhao</strong>, L. G. Huey, T. Zhu (2023). <em>Environmental Science &amp; Technology, 57(50), 21306-21312</em>. <a href="https://doi.org/10.1021/acs.est.3c09259" target="_blank" rel="noopener">doi:10.1021/acs.est.3c09259</a></span></li>
+        </ol>
+
+        <h3 class="group-title fade-in">Preprints</h3>
+        <ol class="pub-list fade-in">
+            <li><span class="pub-title">SWEDE v2: Emulating western US Dynamically Downscaled Snow Water Equivalent from Native CESM2 Large Ensemble</span><span class="pub-meta"><strong>F. Zhao</strong>, S. Rahimi, M. Bukovsky, C. Thackeray, K. Singh, J. Norris, A. Marshall, A. Hall, W. Liu, L. Huang (2026). <em>EGUsphere [preprint]</em>. <a href="https://doi.org/10.5194/egusphere-2026-7362" target="_blank" rel="noopener">doi:10.5194/egusphere-2026-7362</a></span></li>
+            <li><span class="pub-title">SWEDE v1.0: emulating dynamically downscaled snow water equivalent across the western United States depends on training data composition</span><span class="pub-meta"><strong>F. Zhao</strong>, S. Rahimi, M. Bukovsky, K. Singh, C. Thackeray, J. Norris, A. Hall, W. Liu (2026). <em>EGUsphere [preprint]</em>. <a href="https://doi.org/10.5194/egusphere-2026-5377" target="_blank" rel="noopener">doi:10.5194/egusphere-2026-5377</a></span></li>
+            <li><span class="pub-title">Weakened downslope winds and slower simulated nighttime spread of the Camp Fire under warming</span><span class="pub-meta">W. Liu, S. Rahimi, M. Frediani, B. Hatchett, C. Thackeray, E. Taciroglu, <strong>F. Zhao</strong>, A. Hall, K. Singh, T. Juliano (2026). <em>Research Square [preprint]</em>. <a href="https://doi.org/10.21203/rs.3.rs-11020281/v1" target="_blank" rel="noopener">doi:10.21203/rs.3.rs-11020281/v1</a></span></li>
+            <li><span class="pub-title">A Changing North Atlantic Background Amplifies Western European Heatwaves</span><span class="pub-meta">H. Wang, <strong>F. Zhao</strong>, Y. Wang, H.-J. Wang, G. Wu, S. Xi, W. Liu (2026). <em>EarthArXiv [preprint]</em>. <a href="https://doi.org/10.31223/x55z2c" target="_blank" rel="noopener">doi:10.31223/x55z2c</a></span></li>
+        </ol>
+
+        <h3 class="group-title fade-in">Working papers in economics and finance</h3>
+        <ol class="pub-list fade-in">
+            <li><span class="pub-title">Borrow Short, Lend Long: Maturity Mismatch, the Credit Boom, and the Early Warning of Financial Crises</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.6978898" target="_blank" rel="noopener">doi:10.2139/ssrn.6978898</a></span></li>
+            <li><span class="pub-title">A Cap-and-Damp Framework for Credit-Cycle Stability Through Tradeable Maturity Mismatch Permits</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.6704979" target="_blank" rel="noopener">doi:10.2139/ssrn.6704979</a></span></li>
+            <li><span class="pub-title">ESG Ratings as a Sector Classifier with a Within-sector Volatility Signal</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.6845681" target="_blank" rel="noopener">doi:10.2139/ssrn.6845681</a></span></li>
+            <li><span class="pub-title">Slow and unowned commitments damp political polarization in a model electorate</span><span class="pub-meta"><strong>F. Zhao</strong> (2026). <em>SSRN</em>. <a href="https://doi.org/10.2139/ssrn.7443023" target="_blank" rel="noopener">doi:10.2139/ssrn.7443023</a></span></li>
+        </ol>
+
+        <h2 class="section-title fade-in">Ongoing Research</h2>
         <div class="projects-grid">
             <div class="project-card fade-in delay-1">
                 <span class="project-number">1</span>
@@ -366,20 +509,55 @@
             </div>
             <div class="project-card fade-in delay-2">
                 <span class="project-number">2</span>
-                <h3>Meteorological Control on Ozone Response to NOx Emission Reduction Events</h3>
-            </div>
-            <div class="project-card fade-in delay-3">
-                <span class="project-number">3</span>
-                <h3>Localized pollutant emission increases in China due to COVID-19 lockdown</h3>
-            </div>
-            <div class="project-card fade-in delay-4">
-                <span class="project-number">4</span>
-                <h3>Chemically induced decline in wintertime SO₂ emission control efficacy</h3>
-            </div>
-            <div class="project-card fade-in delay-5">
-                <span class="project-number">5</span>
                 <h3>Machine Learning Acceleration of Atmospheric Chemistry Mechanism Calculations</h3>
             </div>
+        </div>
+
+        <h2 class="section-title fade-in">Software</h2>
+        <p class="section-note fade-in">Open-source projects link to GitHub. Projects marked private are research previews that are not yet released.</p>
+        <h3 class="group-title fade-in">Atmospheric and climate models</h3>
+        <div class="software-grid fade-in">
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/WRF-GPU" target="_blank" rel="noopener">WRF-GPU</a></h4><p>OpenACC GPU fork of the WRF-ARW modeling system (WRF v4.8.1).</p></div>
+            <div class="software-card"><h4>JaxREAM <span class="badge">private</span></h4><p>Modular JAX port of the REAM regional chemical transport model that runs on GPU or CPU, coupling the standalone chemistry, transport, deposition, photolysis, and emission libraries below.</p></div>
+            <div class="software-card"><h4>SMVGEAR <span class="badge">private</span></h4><p>Differentiable, GPU-capable JAX chemistry solver for large, stiff atmospheric mechanisms, with a port of the SMVGEAR II Gear solver and Rosenbrock methods.</p></div>
+            <div class="software-card"><h4>MINT <span class="badge">private</span></h4><p>Mass-conserving tracer transport in JAX: Walcek monotone advection and implicit vertical diffusion, ported from REAM.</p></div>
+            <div class="software-card"><h4>DepConv <span class="badge">private</span></h4><p>JAX port of REAM's dry deposition, wet deposition, KF-eta convective transport and scavenging, and in-cloud HNO₃ scavenging.</p></div>
+            <div class="software-card"><h4>FastJ <span class="badge">private</span></h4><p>JAX implementation of Fast-J for online atmospheric photolysis calculations.</p></div>
+            <div class="software-card"><h4>EMIS_GEOS <span class="badge">private</span></h4><p>JAX port of REAM's emissions: anthropogenic, MEGAN biogenic, soil NOx, aircraft NOx, and lightning NOx.</p></div>
+            <div class="software-card"><h4>REWIND <span class="badge">private</span></h4><p>Backward transport on the model grid with MINT: influence maps, emission footprints, back trajectories, and vertical profiles for any observation.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/Chem_Grid" target="_blank" rel="noopener">Chem_Grid</a></h4><p>Shared grid geometry package for the JAX chemistry libraries, including WRF Lambert conformal projection and bilinear and conservative regridding.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/Chem_Solver" target="_blank" rel="noopener">Chem_Solver</a></h4><p>SMVGEAR-like chemical kinetics solver in Python for stiff atmospheric chemistry.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/ATTM" target="_blank" rel="noopener">ATTM</a></h4><p>2D atmospheric tracer transport model with advection, diffusion, and deposition.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/Rookie-2_D-model" target="_blank" rel="noopener">Rookie-2_D-model</a></h4><p>Shallow water equation model for teaching undergraduate atmospheric modeling.</p></div>
+        </div>
+        <h3 class="group-title fade-in">Machine learning for Earth science</h3>
+        <div class="software-grid fade-in">
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/SWEDE_model" target="_blank" rel="noopener">SWEDE_model</a></h4><p>Dual-encoder Swin U-Net that downscales coarse daily atmospheric forcing to 9 km snow water equivalent over western North America.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/Fortran-Torch" target="_blank" rel="noopener">Fortran-Torch</a></h4><p>Framework for calling PyTorch neural networks directly from Fortran scientific codes without a Python runtime.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/AdaptChem" target="_blank" rel="noopener">AdaptChem</a></h4><p>Toolkit for adapting pre-trained neural networks to new atmospheric chemistry mechanisms and observations.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/Mamba3_Torch" target="_blank" rel="noopener">Mamba3_Torch</a></h4><p>Pure-PyTorch, differentiable SISO and MIMO port of Mamba-3 with no custom CUDA dependencies.</p></div>
+            <div class="software-card"><h4>AutoGrowNetwork <span class="badge">private</span></h4><p>Automated search for the growth law of neural networks that start from a linear map and add neurons until they fit.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/Dynamically-Expandable-Network" target="_blank" rel="noopener">Dynamically-Expandable-Network</a></h4><p>PyTorch implementation of neural networks that grow in width and depth during training.</p></div>
+        </div>
+        <h3 class="group-title fade-in">Statistics and scientific Python tools</h3>
+        <div class="software-grid fade-in">
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/gamlss-python" target="_blank" rel="noopener">gamlss-python</a></h4><p>Pure Python port of the R packages gamlss and gamlss.dist, verified numerically against R.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/rrng" target="_blank" rel="noopener">rrng</a></h4><p>Reproduces R's native random number generator bit-for-bit in pure Python.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/OT-SB" target="_blank" rel="noopener">OT-SB</a></h4><p>Library for optimal transport and Schrödinger bridge problems.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/NCL-tools" target="_blank" rel="noopener">NCL-tools</a></h4><p>NumPy implementations of NCL functions for heat stress, extreme value statistics, and meteorological calculations.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/ESMF_regrid" target="_blank" rel="noopener">ESMF_regrid</a></h4><p>Python implementation of NCL's ESMF_regrid using ESMPy.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/web-mapplot" target="_blank" rel="noopener">web-mapplot</a></h4><p>Python library for interactive web-based geographical visualization.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/dview" target="_blank" rel="noopener">dview</a></h4><p>Command line viewer for quickly inspecting scientific data files.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/TUV-batch-python" target="_blank" rel="noopener">TUV-batch-python</a></h4><p>Python interface for running the TUV radiation model in batch.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/Ozone-Premature-mortality" target="_blank" rel="noopener">Ozone-Premature-mortality</a></h4><p>Calculator for premature mortality attributable to ozone exposure.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/awesome-atmosphere-climate-data" target="_blank" rel="noopener">awesome-atmosphere-climate-data</a></h4><p>Curated list of atmospheric and climate datasets with sources, citations, and access methods.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/airborne-rpi-measurement" target="_blank" rel="noopener">airborne-rpi-measurement</a></h4><p>Raspberry Pi 4 airborne measurement system that logs GPS, environmental, and system data.</p></div>
+        </div>
+        <h3 class="group-title fade-in">Economics and finance</h3>
+        <div class="software-grid fade-in">
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/CLAMP_Framework" target="_blank" rel="noopener">CLAMP_Framework</a></h4><p>Reduced-form dynamical model and figure scripts for the cap-and-damp maturity mismatch permit framework.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/libwd" target="_blank" rel="noopener">libwd</a></h4><p>Python library for calculating and pricing weather derivatives.</p></div>
+            <div class="software-card"><h4><a href="https://github.com/fzhao70/OrderBook" target="_blank" rel="noopener">OrderBook</a></h4><p>Thread-safe order book for trading stocks and derivatives in Python and NumPy.</p></div>
         </div>
 
         <h2 class="section-title fade-in">Course Projects</h2>
@@ -405,7 +583,7 @@
         </div>
 
         <footer>
-            <p>&copy; 2025 Fanghe Zhao. All rights reserved.</p>
+            <p>&copy; 2026 Fanghe Zhao. All rights reserved.</p>
         </footer>
     </div>
 
